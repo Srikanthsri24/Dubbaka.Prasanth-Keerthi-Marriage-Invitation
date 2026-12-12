@@ -105,7 +105,6 @@ html[lang="te"] .seal-label { font-family: "Noto Sans Telugu",sans-serif; font-s
 .couple-invite { font-family: var(--serif); font-size: clamp(1.1rem, 2.7vw, 1.45rem); margin: 5px auto 0; max-width: 34ch; }
 .couple h2 { font-size: clamp(3.3rem, 8vw, 7rem); color: #351d20; }
 .couple h2 em { display: block; font-size: .43em; color: #855634; padding: 8px 0; }
-.alternate { font-family: var(--serif); font-size: 1.6rem; margin-top: 7px; }
 .portrait { width: 140px; height: 170px; object-fit: cover; border: 1px solid #a0713b; padding: 4px; border-radius: 48% 48% 0 0; margin: 14px auto; }
 .heart-scene { min-height: 550px; padding: 76px 16px; display: grid; place-items: center; text-align: center; background: radial-gradient(ellipse at center,#284538,var(--emerald) 63%); }
 .heart-scene .eyebrow,.heart-caption,.heart-scene .scroll-link { color: var(--ivory); }
@@ -179,9 +178,9 @@ html[lang="te"] .seal-label { font-family: "Noto Sans Telugu",sans-serif; font-s
 @media (prefers-reduced-motion: no-preference) {
   .reveal { opacity:0; transform: translateY(24px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.65,.3,1); }
   .reveal.in-view,.reveal:focus-within { opacity:1; transform:none; }
-  .couple-inner.in-view h2,.couple-inner.in-view .alternate { animation: unfold .9s both; }
+  .couple-inner.in-view h2 { animation: unfold .9s both; }
   .couple-inner.in-view h2 em { animation: unfold .8s .25s both; }
-  .couple-inner.in-view h2:nth-last-of-type(1),.couple-inner.in-view .alternate { animation-delay: .45s; }
+  .couple-inner.in-view h2:nth-last-of-type(1) { animation-delay: .45s; }
 }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; }
@@ -289,7 +288,6 @@ body:not(.sealed) .diya-right .diya-flame { animation-delay:-.5s; }
 .couple-inner .monogram { color:#ecc080; width:80px; height:80px; margin-bottom:15px; }
 .couple-inner > .eyebrow,.couple-inner .flourish { color:#f2c789; }
 .couple h2 { color:#fff0ca; text-shadow:0 6px 24px #230c1b; font-size:clamp(3rem,8.8vw,7.6rem); }
-.couple .alternate { color:#e7be88; }
 .weds-divider { display:flex; align-items:center; justify-content:center; gap:14px; margin:11px 0; color:#edc383; font:italic 500 clamp(1.2rem,4vw,2.35rem)/1.1 var(--serif); }
 .weds-divider::before,.weds-divider::after { content:""; width:min(16vw,120px); height:1px; background:linear-gradient(90deg,transparent,#dca865); }
 .weds-divider::after { transform:scaleX(-1); }
@@ -510,13 +508,8 @@ html[lang="en"] .family-card h2 {
   line-height: 1.15;
   color: #633522;
 }
-.family-dedications {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 3vw, 40px);
-  margin-top: 24px;
-}
 .family-dedication {
+  margin-top: 24px;
   display: grid;
   align-content: start;
   gap: 9px;
@@ -527,9 +520,6 @@ html[lang="en"] .family-card h2 {
 }
 .family-dedication p { font-size: .86rem; line-height: 1.45; }
 .family-dedication h3 { margin: 0; font: 500 clamp(1.3rem, 3vw, 2.5rem)/1.2 var(--serif); text-wrap: balance; }
-@media (max-width: 640px) {
-  .family-dedications { grid-template-columns: 1fr; }
-}
 
 html[lang="te"] .ceremony-datetime time {
   font-size: clamp(2.35rem, 4.2vw, 5rem);

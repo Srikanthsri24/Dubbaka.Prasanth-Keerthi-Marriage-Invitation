@@ -16,7 +16,8 @@ import './style.css'
 type Language = 'en' | 'te'
 type Copy = typeof wedding.en
 type Stage = 'closed' | 'opening' | 'open'
-const weddingInstant = new Date(`${wedding.date}T${wedding.muhurtham}:00${wedding.offset}`)
+const celebrationDate = new Date(`${wedding.date}T00:00:00${wedding.offset}`)
+const weddingInstant = new Date(`${wedding.muhurthamDate}T${wedding.muhurtham}:00${wedding.offset}`)
 const assetUrl = (path: string) => path.startsWith('/') && !path.startsWith('//')
   ? import.meta.env.BASE_URL + path.slice(1)
   : path
@@ -24,8 +25,8 @@ const motionOK = () => !matchMedia('(prefers-reduced-motion: reduce)').matches
 const read = (key: string) => { try { return sessionStorage.getItem(key) } catch { return null } }
 const remember = (key: string, value: string) => { try { sessionStorage.setItem(key, value) } catch { /* Optional in private browsing. */ } }
 const locale = (lang: Language) => lang === 'en' ? 'en-GB' : 'te-IN'
-const displayDate = (lang: Language, options: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat(locale(lang), { ...options, timeZone: wedding.timeZone }).format(weddingInstant)
+const displayDate = (lang: Language, options: Intl.DateTimeFormatOptions, date = celebrationDate) =>
+  new Intl.DateTimeFormat(locale(lang), { ...options, timeZone: wedding.timeZone }).format(date)
 const displayTime = (lang: Language, time: string) =>
   new Intl.DateTimeFormat(locale(lang), { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: wedding.timeZone })
     .format(new Date(`${wedding.date}T${time}:00${wedding.offset}`))
@@ -166,7 +167,7 @@ function App() {
   const soundRequest = useRef(0)
   const copy = wedding[lang]
   const names = `${copy.groom} & ${copy.bride}`
-  const publicUrl = wedding.shareUrl
+  const publicUrl = import.meta.env.VITE_PUBLIC_URL || window.location.origin + import.meta.env.BASE_URL
   const shareUrl = 'https://wa.me/?text=' + encodeURIComponent(`${copy.family} — ${copy.invite} ${names}. ${fullDate(lang)}.\n\n${publicUrl}`)
   const theme = {
     '--emerald': wedding.theme.emerald, '--ivory': wedding.theme.ivory, '--gold': wedding.theme.gold,
@@ -456,7 +457,7 @@ function App() {
             {wedding.photos.groom && <Art src={assetUrl(wedding.photos.groom)} className="portrait"/>}
             <h2><Words>{copy.groom}</Words></h2><div className="weds-divider"><span>{copy.weds}</span></div>
             {wedding.photos.bride && <Art src={assetUrl(wedding.photos.bride)} className="portrait"/>}
-            <h2><Words>{copy.bride}</Words></h2><p className="alternate">({copy.alternate})</p>
+            <h2><Words>{copy.bride}</Words></h2>
             <Flourish/>
           </div>
         </section>
@@ -512,8 +513,9 @@ function App() {
             <div className="split-copy reveal">
               <p className="eyebrow">{copy.ceremonyLabel}</p><h2>{copy.ceremony}</h2><Flourish/>
               <div className="ceremony-datetime">
-                <p>{fullDate(lang)}</p>
+                <p>{displayDate(lang, { dateStyle: 'full' }, weddingInstant)}</p>
                 <time dateTime={weddingInstant.toISOString()}>{displayTime(lang, wedding.muhurtham)} <small>IST</small></time>
+                <p>{copy.ceremonyNote}</p>
               </div>
             </div>
           </section>
@@ -564,15 +566,9 @@ function App() {
               </div>
               <p className="portrait-note">{copy.familyIllustration}</p>
               <Flourish/>
-              <div className="family-dedications">
-                <div className="family-dedication">
-                  <p>{copy.brotherDedication}</p>
-                  <h3>{copy.brotherName}</h3>
-                </div>
-                <div className="family-dedication">
-                  <p>{copy.sisterDedication}</p>
-                  <h3>{copy.sisterNames}</h3>
-                </div>
+              <div className="family-dedication">
+                <p>{copy.hosts}</p>
+                <h3>{copy.groomParents}</h3>
               </div>
             </div>
           </section>

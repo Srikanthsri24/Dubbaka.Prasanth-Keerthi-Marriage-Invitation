@@ -1,4 +1,4 @@
-# Harsha Chandan & Geethika
+# Prasanth & Keerthi
 
 A bilingual wedding invitation built in React, Vite, TypeScript, Tailwind CSS, and GSAP. The link lands on an embossed burgundy envelope with a scalloped “Open our invitation” seal. The guest taps to part the cover, then watches a silk curtain reveal with animated fireworks, scrolls through the blessing and couple reveal, and touches the heart to open the event details.
 
@@ -17,7 +17,7 @@ For the optimized build, run `npm run build` and then `npm run preview`. Vite pr
 
 [src/wedding.ts](src/wedding.ts) contains English and Telugu text, names, family details, event timing, venue, artwork, theme, and audio. Media paths point into `public/`. Place any approved portraits there and assign their URLs under `photos`. Set `mapsUrl` to the host-confirmed Maps pin or navigation link. Until then the invitation uses a labeled search for the printed address.
 
-- The host line uses the printed form “Smt. & Sri Bendalam Lakshmi Venkataramana.” The card does not provide a separate name for the groom’s mother or name grandparents.
+- Sri Dubbaka Raghu and Smt. Madhuri host the wedding. Dinner starts at 7:00 PM IST on 30 December 2026. The muhurtham is at 3:47 AM IST on 31 December, after midnight on Wednesday night.
 - The visible dates and countdown derive from the configuration. For changes outside India, update the time zone and its explicit offset together.
 - Update `public/art/social.jpg` if the couple’s names or date change. Vite generates the surrounding social metadata from the configuration.
 
