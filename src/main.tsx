@@ -567,8 +567,12 @@ function App() {
               <p className="portrait-note">{copy.familyIllustration}</p>
               <Flourish/>
               <div className="family-dedication">
-                <p>{copy.hosts}</p>
+                <p>{copy.hostParents}</p>
                 <h3>{copy.groomParents}</h3>
+              </div>
+              <div className="family-dedication">
+                <p>{copy.hostSiblings}</p>
+                <h3>{copy.hostSiblingNames}</h3>
               </div>
             </div>
           </section>
