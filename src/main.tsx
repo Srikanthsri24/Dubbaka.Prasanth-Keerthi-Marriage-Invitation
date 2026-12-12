@@ -453,12 +453,23 @@ function App() {
             <Monogram/>
             <p className="eyebrow">{copy.family}</p>
             <p className="couple-invite"><Words>{copy.invite}</Words></p>
+            <h2 className="couple-names">
+              <span className="couple-person">
+                {wedding.photos.groom && <img src={assetUrl(wedding.photos.groom)} className="portrait" alt="" loading="lazy"/>}
+                <span className="couple-name"><Words>{copy.groom}</Words></span>
+              </span>
+              <span className="couple-join">
+                <span aria-hidden="true">&amp;</span><span className="sr-only">{copy.weds}</span>
+              </span>
+              <span className="couple-person">
+                {wedding.photos.bride && <img src={assetUrl(wedding.photos.bride)} className="portrait" alt="" loading="lazy"/>}
+                <span className="couple-name"><Words>{copy.bride}</Words></span>
+              </span>
+            </h2>
             <Flourish/>
-            {wedding.photos.groom && <Art src={assetUrl(wedding.photos.groom)} className="portrait"/>}
-            <h2><Words>{copy.groom}</Words></h2><div className="weds-divider"><span>{copy.weds}</span></div>
-            {wedding.photos.bride && <Art src={assetUrl(wedding.photos.bride)} className="portrait"/>}
-            <h2><Words>{copy.bride}</Words></h2>
-            <Flourish/>
+            <time className="couple-date eyebrow" dateTime={wedding.date}>
+              {displayDate(lang, { day: 'numeric', month: 'long', year: 'numeric' })}
+            </time>
           </div>
         </section>
         <section className="heart-scene night">
@@ -565,15 +576,20 @@ function App() {
                 </article>
               </div>
               <p className="portrait-note">{copy.familyIllustration}</p>
-              <Flourish/>
-              <div className="family-dedication">
-                <p>{copy.hostParents}</p>
-                <h3>{copy.groomParents}</h3>
-              </div>
-              <div className="family-dedication">
-                <p>{copy.hostSiblings}</p>
-                <h3>{copy.hostSiblingNames}</h3>
-              </div>
+              <section className="family-hosts" aria-labelledby="family-hosts-title">
+                <h3 id="family-hosts-title">{copy.hostTitle}</h3>
+                <Flourish/>
+                <dl className="family-host-list">
+                  <div>
+                    <dt className="eyebrow">{copy.hostParents}</dt>
+                    <dd>{copy.groomParents}</dd>
+                  </div>
+                  <div>
+                    <dt className="eyebrow">{copy.hostSiblings}</dt>
+                    <dd>{copy.hostSiblingNames}</dd>
+                  </div>
+                </dl>
+              </section>
             </div>
           </section>
           <footer className="closing night">
