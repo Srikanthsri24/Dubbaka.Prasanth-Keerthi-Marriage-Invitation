@@ -6,7 +6,7 @@ export const wedding = {
   dinner: '19:00',
   timeZone: 'Asia/Kolkata',
   offset: '+05:30',
-  mapsUrl: '',
+  mapsUrl: 'https://www.google.com/maps/dir/?api=1&destination=VisionariesAI+Labs+PVT.+LTD.%2C+Dubbakavanipeta+3+Road%2C+Junction%2C+Polaki+-+Thalasamudram+Rd%2C+Polaki%2C+Andhra+Pradesh+532429',
   music: '/art/kalyanam-kamaniyam.mp3',
   photos: { groom: '', bride: '' },
   art: {
